@@ -3,12 +3,33 @@
   "mods": {
     "video-player": {
       "id": "video-player",
-      "version": "4.0.0",
-      "manifestIntegrity": "sha256-mmWGQhXapk0bkO5z7mBuTLjUxMesMvhn+nUPesT4lag=",
+      "version": "5.0.0",
+      "manifestIntegrity": "sha256-Z5DqL5EwdzsV6gPGgV5Kq5I2hINLaWUXe0EMrvCd5pA=",
       "components": {
         "video-player:controls": {
-          "workerUrl": "./controls/index.d34682de.js",
-          "integrity": "sha256-00aC3oQMwHPFZFD2vnvkd3rUsPZX4/QDtzwC2EIHO3Q=",
+          "workerUrl": "./controls/index.e1ff8eae.js",
+          "integrity": "sha256-4f+OrjmF5kk7I6U0P4XHMeiRG76jKuY6FZiyURrJDCk=",
+          "capabilities": [
+            "event:emit",
+            "net:fetch",
+            "scene:read",
+            "scene:update",
+            "ui:render"
+          ]
+        },
+        "video-player:playlist": {
+          "workerUrl": "./playlist/index.79abde22.js",
+          "integrity": "sha256-eaveIlZrmUMJSD59i8MSPBCBYyjYeuVn95Nyor6EK9A=",
+          "capabilities": [
+            "event:emit",
+            "scene:read",
+            "scene:update",
+            "ui:render"
+          ]
+        },
+        "video-player:screen": {
+          "workerUrl": "./screen/index.d0e7aab4.js",
+          "integrity": "sha256-0OeqtFcmCRu99gFVeM3f7MCU7lokg7PWVGGnM+cITFY=",
           "capabilities": [
             "event:emit",
             "media:control",
@@ -18,19 +39,9 @@
             "ui:render"
           ]
         },
-        "video-player:playlist": {
-          "workerUrl": "./playlist/index.f9cb259e.js",
-          "integrity": "sha256-+cslnsanAzX1gSgmht7eXZPYwRHJK6oMv0b3jYmMPmQ=",
-          "capabilities": [
-            "event:emit",
-            "scene:read",
-            "scene:update",
-            "ui:render"
-          ]
-        },
         "video-player:search": {
-          "workerUrl": "./search/index.93d958de.js",
-          "integrity": "sha256-k9lY3mY1vntJhz7HS6x+FnBk499f93Y4VbaVUwez08I=",
+          "workerUrl": "./search/index.3e8f5a4b.js",
+          "integrity": "sha256-Po9aS3146do+g/Bus3v3LXbeU/9blXUDdXg2qL4Tuqo=",
           "capabilities": [
             "event:emit",
             "net:fetch",
@@ -43,12 +54,12 @@
     },
     "pen": {
       "id": "pen",
-      "version": "2.1.0",
-      "manifestIntegrity": "sha256-CtV0JUIMC+mzIy2uZWsfpuGGk/9kFtWe1Xzy+/sIAk0=",
+      "version": "2.4.0",
+      "manifestIntegrity": "sha256-yFVxGNAfyBn9Jpe2fwUczhuAQAvcPThp+up7vmrK+ik=",
       "components": {
         "pen:canvas": {
-          "workerUrl": "./canvas/index.8f0d9792.js",
-          "integrity": "sha256-jw2XklISwIcTUlntlmFHVOJnjW4jCrChHSVd7xg26BE=",
+          "workerUrl": "./canvas/index.de409401.js",
+          "integrity": "sha256-3kCUAWMiGPRcnLCYxLis+/lhKmLkLec5gJCzE4q08po=",
           "capabilities": [
             "canvas:draw",
             "event:emit",
@@ -57,8 +68,8 @@
           ]
         },
         "pen:pen": {
-          "workerUrl": "./pen/index.cc4a7370.js",
-          "integrity": "sha256-zEpzcKvbDuAGASH2rDV3JHavxWx0tiNVDUnrz41s0S4=",
+          "workerUrl": "./pen/index.6cfd1dae.js",
+          "integrity": "sha256-bP0drjoC9LPwL2PGQI7KHdI5mN8dy+PFS42SOaxMZ6I=",
           "capabilities": [
             "event:emit",
             "host:message",
@@ -68,8 +79,8 @@
           ]
         },
         "pen:tray": {
-          "workerUrl": "./tray/index.14ded3ea.js",
-          "integrity": "sha256-FN7T6uLazzbviq4TmXvhoeZQZ8XZaSPFbLs+NQS03mk=",
+          "workerUrl": "./tray/index.dfe5b3aa.js",
+          "integrity": "sha256-3+WzqiB5qIGtgrTI8ROWnXArmEV80Iis9VXE+0/oflk=",
           "capabilities": [
             "event:emit",
             "scene:read",
