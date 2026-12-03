@@ -17,7 +17,7 @@ spec:
     backgroundColor: "#101829"
     worldSize: { width: 1920, height: 1080 }
   assets:
-    lakeside.webp: sha256-BehVFqhyv6c9r2ObdmQ7/mWrKLbyUTIXIHDK4GFJLjs=
+    lakeside.webp: sha256-JubsqWT562OlJ15zzNcOJP+ieblZU8W1h6peVHRKox0=
   requires:
     protocol: 8
   dependencies:
@@ -83,42 +83,67 @@ spec:
               data:
                 playlist: playlist
     - id: pen-table-sign
-      transform: { x: 362, y: 899, z: 9, w: 100, h: 36 }
+      transform: { x: 362, y: 899, z: 9, w: 64, h: 36 }
       components:
         - type: core:text
           data: { text: "ペン", size: 19, color: "#ffe5bf", align: center }
     - id: pentray
-      transform: { x: 475, y: 888, z: 10, w: 195, h: 55 }
+      transform: { x: 438, y: 888, z: 10, w: 248, h: 55 }
       components:
         - type: pen:tray
           data: { look: blend }
       children:
         - id: pen
-          transform: { x: 32, y: 3, z: 6, w: 55, h: 48 }
+          transform: { x: 10, y: 3, z: 6, w: 36, h: 48 }
           components:
             - type: pen:pen
               data: { color: "#93bcf0", strokeWidth: 4 }
-        - id: pen2
-          transform: { x: 107, y: 1, z: 6, w: 55, h: 54 }
+        - id: pen-copy
+          transform: { x: 59, y: 3, z: 6, w: 36, h: 48 }
           components:
             - type: pen:pen
-              data: { color: "#fae3b6", strokeWidth: 4 }
+              data: { color: "#9dd9c4", strokeWidth: 4 }
+        - id: pen-lavender
+          transform: { x: 108, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#c2b5fb", strokeWidth: 4 }
+        - id: pen-turquoise
+          transform: { x: 157, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#72d5e2", strokeWidth: 4 }
     - id: pentray2
-      transform: { x: 729, y: 888, z: 11, w: 195, h: 55 }
+      transform: { x: 713, y: 888, z: 11, w: 256, h: 55 }
       components:
         - type: pen:tray
           data: { look: blend }
       children:
-        - id: pen-copy
-          transform: { x: 32, y: 3, z: 6, w: 55, h: 48 }
+        - id: pen-orange
+          transform: { x: 7, y: 3, z: 6, w: 36, h: 48 }
           components:
             - type: pen:pen
-              data: { color: "#9dd9c4", strokeWidth: 4 }
+              data: { color: "#f5ad72", strokeWidth: 4 }
         - id: pen-copy-2
-          transform: { x: 107, y: 1, z: 6, w: 55, h: 54 }
+          transform: { x: 49, y: 3, z: 6, w: 36, h: 48 }
           components:
             - type: pen:pen
               data: { color: "#e6a8ba", strokeWidth: 4 }
+        - id: pen2
+          transform: { x: 91, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#fae3b6", strokeWidth: 4 }
+        - id: pen-white
+          transform: { x: 133, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#f4f2ec", strokeWidth: 4 }
+        - id: eraser
+          transform: { x: 175, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { eraser: true, strokeWidth: 16 }
     - id: pen-canvas
       transform: { x: 530, y: 49, z: 60 }
       components:

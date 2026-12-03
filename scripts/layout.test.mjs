@@ -45,3 +45,23 @@ test('2 つのペン置き場は机にそろい、ペンと同じワールド座
         assert.ok(tray.children.every((child) => child.components[0].overlay === undefined));
     }
 });
+
+test('机には 8 色のペンと消しゴムがあり、トレイの端に戻せる幅がある', () => {
+    const trays = ['pentray', 'pentray2'].map((id) => entities.get(id));
+    const pens = trays.flatMap((tray) => tray.children.map((entity) => entity.components[0].data));
+    assert.equal(pens.filter((item) => item.eraser === true).length, 1);
+    const colors = pens.filter((item) => item.eraser !== true).map((item) => item.color);
+    assert.equal(colors.length, 8);
+    assert.equal(new Set(colors).size, 8);
+    assert.ok(colors.every((color) => /^#[\da-f]{6}$/i.test(color)));
+
+    for (const { transform, children } of trays) {
+        const slots = children.map((child) => child.transform).sort((a, b) => a.x - b.x);
+        for (const [i, slot] of slots.entries()) {
+            assert.ok(slot.x >= (slots[i - 1]?.x ?? 0) + (slots[i - 1]?.w ?? 0));
+            assert.ok(slot.y >= 0 && slot.y + slot.h <= transform.h);
+        }
+        const last = slots.at(-1);
+        assert.ok(transform.w - last.x - last.w >= last.w);
+    }
+});

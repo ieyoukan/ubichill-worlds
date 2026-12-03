@@ -4,11 +4,11 @@
     "chillwa-scene": {
       "id": "chillwa-scene",
       "version": "1.0.0",
-      "manifestIntegrity": "sha256-OFegJGDc33QaJokjPqkbXunuAizgU4JUNvuLi1kQq+s=",
+      "manifestIntegrity": "sha256-3h1lAj4MoiWyA56D5EX3lO1KjaPmaHZJzal2HVo7fSo=",
       "components": {
         "chillwa-scene:lakeside": {
-          "workerUrl": "./lakeside/index.abc5caf9.js",
-          "integrity": "sha256-q8XK+T/DVVEhLcC8dX5anNlIXrPMjoK+W1KRnuOTH+M=",
+          "workerUrl": "./lakeside/index.70797158.js",
+          "integrity": "sha256-cHlxWKAfL9+TCxKDQ9Du6qh0uNSgrvi9t8szjZjdNQA=",
           "capabilities": [
             "surface:draw"
           ]
