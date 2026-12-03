@@ -4,17 +4,17 @@ Ubichillで遊べるワールドを、アプリ本体やmodのリリース周期
 
 ## ちるわ
 
-ペンで自由に描きながら、みんなで動画や音楽を楽しむためのチルワールドです。
+湖畔の屋外シアターです。ペンで自由に描きながら、みんなで動画や音楽を楽しめます。
 
 - World: [`worlds/chillwa.yaml`](./worlds/chillwa.yaml)
 - Integrity lock: [`worlds/chillwa.lock.json`](./worlds/chillwa.lock.json)
-- Video Player: `3.1.0`（Ubichill mod protocol v3対応Hostが必要）
+- 背景: [`mods/chillwa-scene/`](./mods/chillwa-scene/)。Three.js で湖面を動かし、WebGL2 を使えない場合は同じ風景の静止画を表示します。
+- Video Player: `5.0.0`（ワールドはプロトコル 8 以降に対応）
 - Video backend: `https://videoplayer.youkan.uk`
 - 動画 API は mod が取得する短時間の匿名トークンを使用します。利用者のログインや Ubichill サーバーの信頼リストは不要です。
 
-各dependencyの`source.url`に公開元を記録しているため、このリポジトリ単体でlockを再生成できます。
-`--base-url`や本体リポジトリの`mods/`は必要ありません。YAMLではmod更新の意図を`latest`で表し、
-実行時に使うversion・worker hash・capabilityは兄弟のlock fileで固定しています。`latest`が実行のたびに変わることはありません。
+動画プレイヤーとペンは、YAML に指定した公開元と版から取得します。背景 mod はこのリポジトリでビルドします。
+実行時に使う mod の版・ハッシュ・権限・取得元を `chillwa.lock.json` に固定します。
 
 公開後は次のURLをUbichillへ入力して参加できます。
 
@@ -38,40 +38,28 @@ GitHubのSettings → Pages → Sourceは **GitHub Actions** に設定します�
 npx @ubichill/cli ci create --server=https://ubichill.com --name="GitHub Actions: ieyoukan/ubichill-worlds"
 ```
 
-Actionsでは`npm ci`後に`npm run build:pages`を実行し、`dist/worlds/`にYAML・lock・`.sig.json`を
-書き出してGitHub Pagesへ配置します。`publish --no-install`でコミット済みのlockをそのまま署名するため、
-公開時に`latest`を再解決しません。modを更新する場合は、下記の手順でlockを更新してコミットしてください。
+Actions は背景 mod とワールドの lock を検証し、背景を `dist/mods/` に、ワールドと素材を `dist/worlds/` に書いて、同じ GitHub Pages のデプロイで公開します。背景とワールドには CI の公開環境で署名します。
 署名にはCIで承認した作者アカウントが入り、Ubichillは登録済み公開鍵で作者を確認します。
 元のraw GitHub URLにはCIで生成した署名がないため、参加にはPagesのURLを使ってください。
 
 ## 手元で試す
 
+描く面とワールド素材に対応した、Ubichill 本体のソースにある CLI を使います。
+本体を隣の `../ubichill` に置くか、`UBICHILL_SOURCE` に本体のディレクトリを指定します。CI が使うコミットは [公開ワークフロー](./.github/workflows/publish-pages.yml) に記載しています。
+
 ```bash
+pnpm --dir ../ubichill install --frozen-lockfile
+pnpm --dir ../ubichill turbo build --filter=@ubichill/shared
+pnpm --dir ../ubichill --filter=@ubichill/frontend build:world
+go -C ../ubichill/services/instance build -o "$PWD/dist/ubichill-instance" ./cmd/instance
 npm ci
-npm run dev   # ubichill dev: http://localhost:3333/ で ちるわ を本番と同じ Go と画面で動かす
+UBICHILL_INSTANCE_BIN="$PWD/dist/ubichill-instance" npm run dev
 ```
 
-外の mod はコミット済みの lock の版（本番と同じ）を使います。YAML か lock を保存すると部屋を作り直します。
+`http://localhost:3333/` で、手元の背景と公開済みの動画プレイヤー・ペンを組み合わせて確認できます。
 
 ## ロックの更新
 
-`*.lock.json` は、利用するmodのversion・worker hash・capability上限・取得元を固定するセキュリティ境界です。
-modを更新するときは、対応するUbichill CLIで再生成し、YAMLと一緒にレビュー・コミットします。
-
-Node.js 22以上を用意し、最初に依存関係をインストールしてください。
-
-```bash
-npm ci
-```
-
-lockを現在公開されているmodから再生成するには、次を実行します。
-
-```bash
-npm run lock
-```
-
-ファイルを書き換えず、コミット済みのlockが最新の解決結果と一致するか確認するには、次を実行します。
-
-```bash
-npm run lock:check
-```
+背景 mod またはワールド素材を変更したら、`npm run lock` を実行し、ワールド定義と lock を一緒にコミットします。
+公開済みの背景 mod を変更する場合は、mod の `package.json` とワールドの依存の版も上げます。
+`npm run lock:check` は、背景のビルド結果と素材がコミット済みのハッシュと一致するか検証します。

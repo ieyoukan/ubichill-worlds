@@ -3,15 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "ubichill dev worlds/chillwa.yaml",
-    "build:pages": "ubichill publish worlds/*.yaml --server=https://ubichill.com --no-install --out=dist/worlds --public-url=https://ieyoukan.github.io/ubichill-worlds/worlds && cp public/index.html dist/index.html",
-    "lock": "ubichill install worlds/chillwa.yaml",
-    "lock:check": "npm run lock -- --check"
+    "dev": "node scripts/ubichill.mjs dev worlds/chillwa.yaml",
+    "build:pages": "npm run lock:check && node scripts/ubichill.mjs publish dist/mods --server=https://ubichill.com --public-url=https://ieyoukan.github.io/ubichill-worlds/mods && node scripts/ubichill.mjs verify --dist-dir=dist/mods --require-signatures && node scripts/ubichill.mjs publish worlds/*.yaml --server=https://ubichill.com --no-install --out=dist/worlds --public-url=https://ieyoukan.github.io/ubichill-worlds/worlds && cp public/index.html dist/index.html",
+    "lock": "npm run build:scene && node scripts/ubichill.mjs install worlds/chillwa.yaml --mods-dir=dist/mods",
+    "lock:check": "npm run lock -- --check",
+    "build:scene": "node scripts/build-scene.mjs",
+    "typecheck": "tsc",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
-    "@ubichill/cli": "1.1.0"
+    "@types/three": "0.187.0",
+    "three": "0.187.0",
+    "typescript": "5.9.3",
+    "ubichill": "4.2.0",
+    "yaml": "2.8.4"
   }
 }

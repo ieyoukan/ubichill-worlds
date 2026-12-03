@@ -1,6 +1,21 @@
 {
   "lockVersion": 1,
   "mods": {
+    "chillwa-scene": {
+      "id": "chillwa-scene",
+      "version": "1.0.0",
+      "manifestIntegrity": "sha256-OFegJGDc33QaJokjPqkbXunuAizgU4JUNvuLi1kQq+s=",
+      "components": {
+        "chillwa-scene:lakeside": {
+          "workerUrl": "./lakeside/index.abc5caf9.js",
+          "integrity": "sha256-q8XK+T/DVVEhLcC8dX5anNlIXrPMjoK+W1KRnuOTH+M=",
+          "capabilities": [
+            "surface:draw"
+          ]
+        }
+      },
+      "baseUrl": "https://ieyoukan.github.io/ubichill-worlds/mods"
+    },
     "video-player": {
       "id": "video-player",
       "version": "5.0.0",

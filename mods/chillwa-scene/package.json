@@ -1,0 +1,10 @@
+{
+  "name": "chillwa-scene",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "ubichill": {
+    "name": "ちるわの湖畔",
+    "description": "湖面と山並み、屋外シアターを描く、ちるわの Three.js 背景。"
+  }
+}

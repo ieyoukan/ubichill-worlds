@@ -1,6 +1,7 @@
 name: Publish worlds to GitHub Pages
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -9,28 +10,48 @@ permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
   cancel-in-progress: false
+
+env:
+  UBICHILL_SOURCE: .ubichill
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      # npm の CLI 1.5.0 は、描く面と v1alpha2 の素材に対応する前の版。
+      - uses: actions/checkout@v6
+        with:
+          repository: ubichill/ubichill
+          ref: c5b4a310bb78fe824efc9966f9157b0d8dabbb01
+          path: .ubichill
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 26.12.1
           cache: npm
+      - run: npm install --global pnpm@12.6.0
+      - run: pnpm --dir .ubichill install --frozen-lockfile --filter @ubichill/cli...
+      - run: pnpm --dir .ubichill turbo build --filter=@ubichill/shared
       - run: npm ci
-      - name: Sign worlds and build Pages files
+      - run: npm run typecheck && npm test
+      - name: Verify world and mod lock
+        if: github.event_name == 'pull_request'
+        run: npm run lock:check
+      - name: Sign worlds and mods
+        if: github.event_name != 'pull_request'
         run: npm run build:pages
         env:
           UBICHILL_CREDENTIALS: ${{ secrets.UBICHILL_CREDENTIALS }}
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
