@@ -1,222 +1,150 @@
-apiVersion: ubichill.com/v1alpha1
+apiVersion: ubichill.com/v1alpha2
 kind: World
 metadata:
   name: chillwa
   author:
     name: ようかん
     url: https://github.com/ieyoukan
-  version: 1.2.0
+  version: 1.3.0
 spec:
   displayName: ちるわ
-  description: "ペンで自由に描きながら、みんなで動画や音楽を楽しむチルワールド"
+  description: "湖畔の屋外シアター。動画や音楽を流して、ペンで自由に描きながらくつろげます。"
+  thumbnail: asset:lakeside.webp
   capacity:
     default: 10
     max: 20
   environment:
-    backgroundColor: "#EEF3F8"
+    backgroundColor: "#101829"
+    worldSize: { width: 3840, height: 2160 }
+  assets:
+    lakeside.webp: sha256-E/wyJNyjAk5c6K0bTXE1stzjRPPZgtHy5o/+WsN5JVw=
+  requires:
+    protocol: 8
   dependencies:
+    - name: chillwa-scene
+      source:
+        version: 1.0.0
     - name: video-player
       source:
         url: https://ieyoukan.github.io/ubichill-videoplayer
-        version: latest
+        version: 5.0.0
     - name: pen
       source:
         url: https://ubichill.github.io/ubichill/mods
-        version: latest
+        version: 2.4.0
   initialEntities:
+    - id: lakeside-still
+      transform: { x: 0, y: 0, z: -2, w: 3840, h: 2160 }
+      components:
+        - type: core:image
+          data: { src: "asset:lakeside.webp", fit: fill, alt: "" }
+    - id: lakeside
+      transform: { x: 0, y: 0, z: -1, w: 3840, h: 2160 }
+      components:
+        - type: chillwa-scene:lakeside
+    - id: spawn
+      transform: { x: 1777, y: 1098, z: 0, w: 12, h: 12 }
+      components:
+        - type: core:spawn
+    - id: theater-sign
+      transform: { x: 2097, y: 862, z: 3, w: 316, h: 40 }
+      components:
+        - type: core:text
+          data: { text: "ちるわ", size: 26, color: "#ffe5bf", align: center, bold: true }
     - id: video-player
-      tags: []
+      transform: { x: 960, y: 540, z: 3, w: 1480, h: 875 }
+      components: []
       children:
         - id: video-player-screen
-          tags: []
-          children: []
-          transform:
-            h: 613
-            w: 1060
-            x: 25
-            y: 21
-            z: 2
-            scale: 1
-            rotation: 0
-          # 動画を映すスクリーン。controls の screen がここを指す
+          transform: { x: 256, y: 214, z: 2, w: 832, h: 468 }
           components:
-            - data: {}
-              type: video-player:screen
+            - type: video-player:screen
         - id: video-player-controls
-          tags: []
-          children: []
-          transform:
-            h: 100
-            w: 740
-            x: 20
-            y: 653
-            z: 200
-            scale: 1
-            rotation: 0
+          transform: { x: 336, y: 690, z: 4, w: 672, h: 100 }
           components:
-            - data:
+            - type: video-player:controls
+              data:
                 apiBase: https://videoplayer.youkan.uk
                 screen: video-player-screen
                 playlist: playlist
-              type: video-player:controls
         - id: playlist
-          tags: []
-          children: []
-          transform:
-            h: 610
-            w: 322
-            x: 1095
-            y: 37
-            z: 1
-            scale: 1
-            rotation: 0
+          transform: { x: 1137, y: 382, z: 1, w: 316, h: 180 }
           components:
-            - data:
+            - type: video-player:playlist
+              data:
                 playlist:
                   - id: https://www.youtube.com/watch?v=w3vt4U13QYM&t=45s
                     mode: video
                     title: 原神ASMR／睡眠用BGM🎧ナヒーダと雫の音。@ヴァナラーナ｜リラックス・安眠・作業用
-              type: video-player:playlist
         - id: search
-          tags: []
-          children: []
-          transform:
-            h: 617
-            w: 379
-            x: 1433
-            y: 33
-            z: 1
-            scale: 1
-            rotation: 0
+          transform: { x: 1137, y: 580, z: 1, w: 316, h: 266 }
           components:
-            - data:
+            - type: video-player:search
+              data:
                 playlist: playlist
-              type: video-player:search
-      transform:
-        h: 781
-        w: 1847
-        x: 84
-        y: 93
-        z: 3
-        scale: 1
-        rotation: 0
-      components: []
-    # 画面固定のペン置き場。overlay を付けると transform が画面座標(左上からの距離)になり、
-    # ワールドをどこまでスクロールしても・スマホの狭い画面でも必ず手元に残る。
-    # 親のトレイと子のペンすべてに同じ overlay を指定して、座標系を揃える必要がある
-    # (子 Entity の座標は親からの相対で、flatten 時に親原点と合成されるため)。
+    - id: pen-table-sign
+      transform: { x: 1322, y: 1439, z: 9, w: 64, h: 36 }
+      components:
+        - type: core:text
+          data: { text: "ペン", size: 19, color: "#ffe5bf", align: center }
     - id: pentray
-      tags: []
+      transform: { x: 1398, y: 1428, z: 10, w: 248, h: 55 }
+      components:
+        - type: pen:tray
+          data: { look: blend }
       children:
         - id: pen
-          tags: []
-          children: []
-          transform:
-            h: 48
-            w: 55
-            x: 9
-            y: 7
-            z: 6
-            scale: 1
-            rotation: 0
+          transform: { x: 10, y: 3, z: 6, w: 36, h: 48 }
           components:
-            - data:
-                color: "#93bcf0"
-                strokeWidth: 4
-              type: pen:pen
-              overlay: top-left
-        - id: pen2
-          tags: []
-          children: []
-          transform:
-            h: 57
-            w: 57
-            x: 76
-            y: 6
-            z: 6
-            scale: 1
-            rotation: 0
-          components:
-            - data:
-                color: "#1a1a1a"
-                strokeWidth: 4
-              type: pen:pen
-              overlay: top-left
-      transform:
-        h: 67
-        w: 266
-        x: 16
-        y: 16
-        z: 4
-        scale: 1
-        rotation: 0
-      components:
-        - data: {}
-          type: pen:tray
-          overlay: top-left
-    - id: pen-canvas
-      tags: []
-      children: []
-      transform:
-        x: 530
-        y: 49
-        z: 60
-        scale: 1
-        rotation: 0
-      components:
-        - data: {}
-          type: pen:canvas
-    # 2 つ目のペン置き場。1 つ目の下に並べて置く。
-    # 重要: pen:tray:release は scope:'world' で全ペンへ配信され、タップされたトレイの x/y が
-    # そのままペンの transform になる。アンカー(overlay の値)はペン側の設定が使われるため、
-    # ワールド座標と画面座標を混ぜたり、別々の角を基準にしたりすると、系をまたいだ瞬間に
-    # ペンが全く違う場所へ飛ぶ。同じワールドのペンとトレイは overlay の値まで揃える。
-    - id: pentray2
-      tags: []
-      children:
+            - type: pen:pen
+              data: { color: "#93bcf0", strokeWidth: 4 }
         - id: pen-copy
-          tags: []
-          children: []
-          transform:
-            h: 48
-            w: 55
-            x: 9
-            y: 14
-            z: 6
-            scale: 1
-            rotation: 0
+          transform: { x: 59, y: 3, z: 6, w: 36, h: 48 }
           components:
-            - data:
-                color: "#93bcf0"
-                strokeWidth: 4
-              type: pen:pen
-              overlay: top-left
-        - id: pen-copy-2
-          tags: []
-          children: []
-          transform:
-            h: 48
-            w: 55
-            x: 64
-            y: 14
-            z: 6
-            scale: 1
-            rotation: 0
+            - type: pen:pen
+              data: { color: "#9dd9c4", strokeWidth: 4 }
+        - id: pen-lavender
+          transform: { x: 108, y: 3, z: 6, w: 36, h: 48 }
           components:
-            - data:
-                color: "#44474b"
-                strokeWidth: 4
-              type: pen:pen
-              overlay: top-left
-      transform:
-        h: 75
-        w: 175
-        x: 16
-        y: 96
-        z: 7
-        scale: 1
-        rotation: 0
+            - type: pen:pen
+              data: { color: "#c2b5fb", strokeWidth: 4 }
+        - id: pen-turquoise
+          transform: { x: 157, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#72d5e2", strokeWidth: 4 }
+    - id: pentray2
+      transform: { x: 1673, y: 1428, z: 11, w: 256, h: 55 }
       components:
-        - data: {}
-          type: pen:tray
-          overlay: top-left
+        - type: pen:tray
+          data: { look: blend }
+      children:
+        - id: pen-orange
+          transform: { x: 7, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#f5ad72", strokeWidth: 4 }
+        - id: pen-copy-2
+          transform: { x: 49, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#e6a8ba", strokeWidth: 4 }
+        - id: pen2
+          transform: { x: 91, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#fae3b6", strokeWidth: 4 }
+        - id: pen-white
+          transform: { x: 133, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { color: "#f4f2ec", strokeWidth: 4 }
+        - id: eraser
+          transform: { x: 175, y: 3, z: 6, w: 36, h: 48 }
+          components:
+            - type: pen:pen
+              data: { eraser: true, strokeWidth: 16 }
+    - id: pen-canvas
+      transform: { x: 530, y: 49, z: 60 }
+      components:
+        - type: pen:canvas
