@@ -1,6 +1,6 @@
-import { PlaneGeometry, type Scene, ShaderMaterial } from 'three';
+import { PlaneGeometry, type Scene, ShaderMaterial, Vector2 } from 'three';
 import { place } from './geometry.ts';
-import { stage } from './layout.ts';
+import { panorama, stage, stageOrigin } from './layout.ts';
 
 export const landscapeVertex = /* glsl */ `
     varying vec2 vUv;
@@ -13,6 +13,8 @@ export const landscapeVertex = /* glsl */ `
 const landscapeFragment = /* glsl */ `
     varying vec2 vUv;
     uniform float time;
+    uniform vec2 panoramaSize;
+    uniform vec2 stageOrigin;
     const vec2 size = vec2(1920.0, 1080.0);
     const vec2 moon = vec2(1430.0, 132.0);
     const float shore = 542.0;
@@ -77,7 +79,7 @@ const landscapeFragment = /* glsl */ `
     }
 
     vec3 water(vec2 p) {
-        float depth = smoothstep(shore, size.y, p.y);
+        float depth = smoothstep(shore, size.y + stageOrigin.y, p.y);
         float wide = noise(vec2(p.x / (104.0 + depth * 200.0) + time * 0.065,
                                p.y / (2.3 + depth * 13.0) + time * 0.21));
         float fine = noise(vec2(p.x / 46.0 - time * 0.09, p.y / 2.8 + time * 0.3));
@@ -90,13 +92,17 @@ const landscapeFragment = /* glsl */ `
         return c;
     }
 
-    void main() {
-        vec2 p = vec2(vUv.x, 1.0 - vUv.y) * size;
+    vec3 horizon(vec2 p) {
         vec3 c = sky(p);
         c = mountain(c, p, 314.0, 3.2, 243.0, 506.0, vec3(0.22,0.27,0.40), vec3(0.28,0.34,0.45));
         c = mountain(c, p, 252.0, 8.6, 190.0, 542.0, vec3(0.15,0.22,0.34), vec3(0.22,0.30,0.40));
-        c = mountain(c, p, 210.0, 6.3, 121.0, 557.0, vec3(0.086,0.15,0.25), vec3(0.16,0.25,0.35));
-        c = mix(c, water(p), smoothstep(shore - 3.0, shore + 6.0, p.y));
+        return mountain(c, p, 210.0, 6.3, 121.0, 557.0, vec3(0.086,0.15,0.25), vec3(0.16,0.25,0.35));
+    }
+
+    void main() {
+        vec2 p = vec2(vUv.x, 1.0 - vUv.y) * panoramaSize - stageOrigin;
+        float lake = smoothstep(shore - 3.0, shore + 6.0, p.y);
+        vec3 c = lake <= 0.0 ? horizon(p) : lake >= 1.0 ? water(p) : mix(horizon(p), water(p), lake);
         c += (hash(floor(p)) - 0.5) * 0.013;
         gl_FragColor = vec4(c, 1.0);
     }
@@ -107,9 +113,15 @@ export function addLandscape(scene: Scene) {
     const material = new ShaderMaterial({
         vertexShader: landscapeVertex,
         fragmentShader: landscapeFragment,
-        uniforms: { time },
+        uniforms: {
+            time,
+            panoramaSize: { value: new Vector2(panorama.width, panorama.height) },
+            stageOrigin: { value: new Vector2(stageOrigin.x, stageOrigin.y) },
+        },
         depthWrite: false,
     });
-    scene.add(place(new PlaneGeometry(stage.width, stage.height), material, stage.width / 2, stage.height / 2, -180));
+    scene.add(
+        place(new PlaneGeometry(panorama.width, panorama.height), material, stage.width / 2, stage.height / 2, -180),
+    );
     return time;
 }

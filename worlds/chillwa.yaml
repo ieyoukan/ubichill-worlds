@@ -15,9 +15,9 @@ spec:
     max: 20
   environment:
     backgroundColor: "#101829"
-    worldSize: { width: 1920, height: 1080 }
+    worldSize: { width: 3840, height: 2160 }
   assets:
-    lakeside.webp: sha256-JubsqWT562OlJ15zzNcOJP+ieblZU8W1h6peVHRKox0=
+    lakeside.webp: sha256-E/wyJNyjAk5c6K0bTXE1stzjRPPZgtHy5o/+WsN5JVw=
   requires:
     protocol: 8
   dependencies:
@@ -34,33 +34,33 @@ spec:
         version: 2.4.0
   initialEntities:
     - id: lakeside-still
-      transform: { x: 0, y: 0, z: -2, w: 1920, h: 1080 }
+      transform: { x: 0, y: 0, z: -2, w: 3840, h: 2160 }
       components:
         - type: core:image
           data: { src: "asset:lakeside.webp", fit: fill, alt: "" }
     - id: lakeside
-      transform: { x: 0, y: 0, z: -1, w: 1920, h: 1080 }
+      transform: { x: 0, y: 0, z: -1, w: 3840, h: 2160 }
       components:
         - type: chillwa-scene:lakeside
     - id: spawn
-      transform: { x: 817, y: 558, z: 0, w: 12, h: 12 }
+      transform: { x: 1777, y: 1098, z: 0, w: 12, h: 12 }
       components:
         - type: core:spawn
     - id: theater-sign
-      transform: { x: 1236, y: 322, z: 3, w: 344, h: 40 }
+      transform: { x: 2097, y: 862, z: 3, w: 316, h: 40 }
       components:
         - type: core:text
           data: { text: "ちるわ", size: 26, color: "#ffe5bf", align: center, bold: true }
     - id: video-player
-      transform: { x: 0, y: 0, z: 3, w: 1600, h: 875 }
+      transform: { x: 960, y: 540, z: 3, w: 1480, h: 875 }
       components: []
       children:
         - id: video-player-screen
-          transform: { x: 232, y: 214, z: 2, w: 896, h: 504 }
+          transform: { x: 256, y: 214, z: 2, w: 832, h: 468 }
           components:
             - type: video-player:screen
         - id: video-player-controls
-          transform: { x: 344, y: 751, z: 4, w: 672, h: 100 }
+          transform: { x: 336, y: 690, z: 4, w: 672, h: 100 }
           components:
             - type: video-player:controls
               data:
@@ -68,7 +68,7 @@ spec:
                 screen: video-player-screen
                 playlist: playlist
         - id: playlist
-          transform: { x: 1236, y: 382, z: 1, w: 344, h: 180 }
+          transform: { x: 1137, y: 382, z: 1, w: 316, h: 180 }
           components:
             - type: video-player:playlist
               data:
@@ -77,18 +77,18 @@ spec:
                     mode: video
                     title: 原神ASMR／睡眠用BGM🎧ナヒーダと雫の音。@ヴァナラーナ｜リラックス・安眠・作業用
         - id: search
-          transform: { x: 1236, y: 580, z: 1, w: 344, h: 266 }
+          transform: { x: 1137, y: 580, z: 1, w: 316, h: 266 }
           components:
             - type: video-player:search
               data:
                 playlist: playlist
     - id: pen-table-sign
-      transform: { x: 362, y: 899, z: 9, w: 64, h: 36 }
+      transform: { x: 1322, y: 1439, z: 9, w: 64, h: 36 }
       components:
         - type: core:text
           data: { text: "ペン", size: 19, color: "#ffe5bf", align: center }
     - id: pentray
-      transform: { x: 438, y: 888, z: 10, w: 248, h: 55 }
+      transform: { x: 1398, y: 1428, z: 10, w: 248, h: 55 }
       components:
         - type: pen:tray
           data: { look: blend }
@@ -114,7 +114,7 @@ spec:
             - type: pen:pen
               data: { color: "#72d5e2", strokeWidth: 4 }
     - id: pentray2
-      transform: { x: 713, y: 888, z: 11, w: 256, h: 55 }
+      transform: { x: 1673, y: 1428, z: 11, w: 256, h: 55 }
       components:
         - type: pen:tray
           data: { look: blend }

@@ -25,7 +25,7 @@ const deckFragment = /* glsl */ `
         p.y *= -1.0;
         float x = p.x + 960.0;
         float y = p.y + 540.0;
-        float depth = clamp((y - 739.0) / 341.0, 0.0, 1.0);
+        float depth = max((y - 739.0) / 341.0, 0.0);
         float row = log(1.0 + depth * 6.0) * 9.5;
         float warpedX = (x - 785.0) / (0.68 + depth);
         float plank = floor(warpedX / 265.0 + mod(floor(row), 2.0) * 0.5);
@@ -33,9 +33,9 @@ const deckFragment = /* glsl */ `
                            smoothstep(0.0, 0.016, fract(warpedX / 265.0 + mod(floor(row), 2.0) * 0.5)));
         float grain = sin(y * 1.21 + sin(x * 0.018 + floor(row) * 2.8) * 1.8) * 0.011;
         float light = exp(-pow((x - 664.0) / 445.0, 2.0)) * exp(-depth * 1.8);
-        light += exp(-pow((x - 1410.0) / 270.0, 2.0)) * 0.36;
+        light += exp(-pow((x - 1295.0) / 270.0, 2.0)) * 0.36;
         light += exp(-pow((x - 156.0) / 122.0, 2.0) - pow((y - 833.0) / 37.0, 2.0)) * 0.43;
-        light += exp(-pow((x - 1171.0) / 105.0, 2.0) - pow((y - 853.0) / 32.0, 2.0)) * 0.46;
+        light += exp(-pow((x - 1073.0) / 105.0, 2.0) - pow((y - 853.0) / 32.0, 2.0)) * 0.46;
         light += exp(-pow((x - 1653.0) / 125.0, 2.0) - pow((y - 898.0) / 48.0, 2.0)) * 0.44;
         vec3 wood = mix(vec3(0.080,0.080,0.102), vec3(0.21,0.151,0.132), light);
         wood = (wood + grain + hash(vec2(plank, floor(row))) * 0.023) * (0.74 + joints * 0.26);
@@ -107,9 +107,10 @@ export function addTheater(scene: Scene): void {
         [455, 724],
         [1508, 735],
         [1738, 799],
-        [1920, 1050],
-        [1920, 1080],
-        [0, 1080],
+        [2200, 1414],
+        [2410, 1640],
+        [-644, 1640],
+        [-468, 1495],
         [0, 972],
     ];
     const deckSurface = polygon(deck);
@@ -136,26 +137,26 @@ export function addTheater(scene: Scene): void {
 
     // スクリーンの支柱、梁、映像のまわりにだけ出る木枠。
     timber(190, 181, 27, 636, dark, 26, -1);
-    timber(1143, 181, 27, 636, dark, 26, -1);
+    timber(1105, 181, 19, 636, dark, 26, -1);
     timber(197, 180, 11, 626, cedar, 12, 14);
-    timber(1149, 180, 11, 626, cedar, 12, 14);
-    timber(171, 174, 1020, 22, cedar, 26, 18);
-    timber(171, 174, 1020, 3, edge, 6, 34);
+    timber(1110, 180, 9, 626, cedar, 12, 14);
+    timber(171, 174, 965, 22, cedar, 26, 18);
+    timber(171, 174, 965, 3, edge, 6, 34);
     frame(screen.x, screen.y, screen.w, screen.h, 17);
     frame(controls.x, controls.y, controls.w, controls.h, 10);
 
     // プレイリストと検索は右の縦長の操作卓に埋め込む。
-    timber(1208, 304, 400, 562, dark, 22, -2);
-    timber(1208, 300, 400, 11, edge, 20, 18);
-    timber(1211, 310, 12, 550, cedar, 12, 16);
-    timber(1593, 310, 12, 550, cedar, 12, 16);
-    timber(1201, 856, 414, 16, cedar, 30, 18);
-    timber(1214, 872, 20, 39, dark, 20, 2);
-    timber(1580, 872, 20, 39, dark, 20, 2);
+    timber(1120, 304, 350, 562, dark, 22, -2);
+    timber(1120, 300, 350, 11, edge, 20, 18);
+    timber(1123, 310, 12, 550, cedar, 12, 16);
+    timber(1455, 310, 12, 550, cedar, 12, 16);
+    timber(1113, 856, 364, 16, cedar, 30, 18);
+    timber(1126, 872, 20, 39, dark, 20, 2);
+    timber(1442, 872, 20, 39, dark, 20, 2);
     frame(playlist.x, playlist.y, playlist.w, playlist.h, 5);
     frame(search.x, search.y, search.w, search.h, 5);
-    bulb(1236, 332, 3, 76);
-    bulb(1580, 332, 3, 76);
+    bulb(1143, 332, 3, 76);
+    bulb(1447, 332, 3, 76);
 
     const cableMaterial = new LineBasicMaterial({ color: '#463641' });
     const catenary = (t: number) => 109 + t * 14 + Math.sin(t * Math.PI * 2) ** 2 * 45;
@@ -164,7 +165,7 @@ export function addTheater(scene: Scene): void {
             new BufferGeometry().setFromPoints(
                 Array.from({ length: 49 }, (_, i) => {
                     const t = i / 48;
-                    return position(128 + 1090 * t, catenary(t), 30);
+                    return position(128 + 1030 * t, catenary(t), 30);
                 }),
             ),
             cableMaterial,
@@ -172,13 +173,16 @@ export function addTheater(scene: Scene): void {
     );
     for (const i of Array.from({ length: 22 }, (_, i) => i)) {
         const t = i / 23 + 0.03;
-        bulb(128 + 1090 * t, catenary(t) + 5, 3.1 + seeded(i) * 1.2, 48);
+        bulb(128 + 1030 * t, catenary(t) + 5, 3.1 + seeded(i) * 1.2, 48);
     }
 
     lantern(156, 818, 71);
-    lantern(1171, 845, 61);
+    lantern(1073, 845, 61);
     lantern(1653, 894, 88);
     lantern(213, 1034, 71);
+    lantern(-104, 1327, 116);
+    lantern(1806, 1174, 103);
+    lantern(2033, 1470, 126);
 
     // 手前の低い机にペンを置く。色と太さの操作は既存のペンの部品が担当する。
     timber(348, 873, 641, 123, cedar, 32, 3);

@@ -1,6 +1,6 @@
 import { AmbientLight, DirectionalLight, OrthographicCamera, Scene, WebGLRenderer } from 'three';
 import { addLandscape } from './landscape.ts';
-import { stage } from './layout.ts';
+import { panorama, stage } from './layout.ts';
 import { addTheater } from './theater.ts';
 import { addTrees } from './trees.ts';
 
@@ -16,10 +16,10 @@ export function createTheaterView(canvas: HTMLCanvasElement | OffscreenCanvas) {
 
     const scene = new Scene();
     const camera = new OrthographicCamera(
-        -stage.width / 2,
-        stage.width / 2,
-        stage.height / 2,
-        -stage.height / 2,
+        -panorama.width / 2,
+        panorama.width / 2,
+        panorama.height / 2,
+        -panorama.height / 2,
         1,
         1600,
     );

@@ -1,6 +1,6 @@
 import { InstancedMesh, MeshBasicMaterial, Object3D, type Scene } from 'three';
 import { type Point, polygon } from './geometry.ts';
-import { seeded } from './layout.ts';
+import { panorama, seeded, stageOrigin } from './layout.ts';
 
 const pine: Point[] = [
     [0, 0],
@@ -31,12 +31,15 @@ const pine: Point[] = [
 export function addTrees(scene: Scene): void {
     const geometry = polygon(pine);
     const sample = new Object3D();
-    const colors = ['#192b43', '#142b40', '#102335', '#132a39'];
+    const colors = ['#192b43', '#142b40', '#102335', '#132a39', '#102132', '#142634', '#102231'];
     const groves = [
-        { x: 0, width: 1920, y: 541, min: 0.12, variation: 0.36, count: 84, z: -95 },
+        { x: -stageOrigin.x, width: panorama.width, y: 541, min: 0.12, variation: 0.36, count: 164, z: -95 },
         { x: 0, width: 210, y: 795, min: 1.25, variation: 1.56, count: 11, z: -28 },
         { x: 1655, width: 280, y: 886, min: 1.45, variation: 1.72, count: 13, z: -25 },
         { x: -14, width: 155, y: 1082, min: 1.95, variation: 1.1, count: 8, z: 52 },
+        { x: -970, width: 970, y: 1150, min: 1.4, variation: 2.9, count: 25, z: -30 },
+        { x: 1900, width: 1000, y: 1230, min: 1.6, variation: 2.5, count: 28, z: -25 },
+        { x: -1000, width: 530, y: 1640, min: 2.7, variation: 3.6, count: 12, z: 56 },
     ];
     for (const [index, grove] of groves.entries()) {
         const color = colors[index];

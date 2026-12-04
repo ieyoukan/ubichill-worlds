@@ -3,7 +3,7 @@ import { createTheaterView } from './render.ts';
 
 export const config: ComponentConfig = {
     description: '月明かりが映る湖と屋外シアターの背景。',
-    defaultTransform: { x: 0, y: 0, w: 1920, h: 1080 },
+    defaultTransform: { x: 0, y: 0, w: 3840, h: 2160 },
     capabilities: ['surface:draw'],
 };
 
