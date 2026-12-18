@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: 26.12.1
+          node-version: 26.15.1
           cache: npm
       - run: npm install --global pnpm@12.6.0
       - run: pnpm --dir .ubichill install --frozen-lockfile --filter @ubichill/cli...
